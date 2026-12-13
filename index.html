@@ -72,7 +72,8 @@ html { overscroll-behavior: none; background: var(--stage); }
 /* Pantalla completa en el teléfono: el contenido llega hasta los bordes y respeta el notch y la barra inferior. */
 @media (max-width: 519px) {
   html, body, .stage { background: var(--card); }
-  .shell { height: 100dvh; min-height: 100%; }
+  .stage { min-height: calc(100dvh + env(safe-area-inset-bottom, 0px)); height: calc(100dvh + env(safe-area-inset-bottom, 0px)); }
+  .shell { height: 100%; min-height: 100%; }
 }
 /* Cada pantalla empieza con el degradado de la marca hasta el borde superior; el contenido pasa por debajo de la hora sin ninguna franja propia. */
 @media (min-width: 520px) {
@@ -313,7 +314,7 @@ h2 { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
 .page-h { margin: 0 -20px 24px; padding: calc(30px + env(safe-area-inset-top, 0px)) 20px 26px; background: var(--grad); color: #fff; border-radius: 0 0 36px 36px; box-shadow: 0 12px 30px rgba(31, 74, 115, .25); }
 .page-h h1 { font-size: 34px; letter-spacing: -.04em; color: #fff; }
 .page-h p { color: rgba(255, 255, 255, .85); font-size: 17px; margin-top: 6px; }
-.nav { display: flex; background: var(--card); border-top: 1px solid var(--line); padding: 14px 6px calc(28px + env(safe-area-inset-bottom, 0px)); flex: none; }
+.nav { display: flex; background: var(--card); border-top: 1px solid var(--line); padding: 14px 6px calc(12px + env(safe-area-inset-bottom, 0px)); flex: none; }
 .nav button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--muted); font-weight: 600; font-size: 16px; padding: 2px 0; min-width: 0; }
 .nav button svg { font-size: 28px; }
 .nav button.on { color: var(--btn); }
