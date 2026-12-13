@@ -281,6 +281,11 @@ h2 { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
 .mapbox .gps { position: absolute; right: 10px; top: 10px; display: flex; align-items: center; gap: 9px; padding: 10px 16px; background: #fff; border-radius: 99px; font-weight: 700; color: #1d3b63; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
 .mapbox .gps svg { color: var(--teal); font-size: 20px; }
 .mapbox .attr { position: absolute; right: 0; bottom: 0; background: rgba(255,255,255,.8); padding: 2px 8px; font-size: 12px; color: #333; }
+.map-section .sec-head { margin-top: 28px; }
+.map-section .sec-head h2 { display: flex; align-items: center; gap: 8px; }
+.map-section .sec-head h2 svg { color: var(--teal); }
+.map-context { display: flex; align-items: center; gap: 8px; margin: -4px 0 12px; color: var(--muted); font-size: 14px; }
+.map-context i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
 .tech { display: flex; gap: 14px; padding: 16px; margin-bottom: 14px; width: 100%; text-align: left; transition: transform .12s; }
 .tech:active { transform: scale(.992); }
 .avatar { position: relative; width: 62px; height: 62px; border-radius: 16px; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 22px; flex: none; align-self: flex-start; }
@@ -950,6 +955,9 @@ h2 { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
       pins.map(function (p) { return '<g transform="translate(' + p[0] + ' ' + p[1] + ')"><circle r="7" fill="#2a8f8f" stroke="#fff" stroke-width="2"/></g>'; }).join('') +
       '<g transform="translate(' + u[0] + ' ' + u[1] + ')"><path d="M0 0C-14-14-14-34 0-34S14-14 0 0z" fill="#2a8f8f" stroke="#1f6f6f" stroke-width="1.5"/><circle cy="-20" r="6" fill="#fff"/></g></g></svg>';
   }
+  function mapPanel(techMode) {
+    return '<div class="map-section"><div class="sec-head"><h2>' + ic('pin') + (techMode ? 'Tu zona de cobertura' : 'Técnicos cerca de ti') + '</h2><span class="count">' + (techMode ? 'Radio 10 km' : allTechs().length + ' disponibles') + '</span></div><div class="map-context"><i></i>' + (techMode ? 'Visible para clientes cercanos' : 'Técnicos disponibles ahora') + '</div><div class="mapbox">' + mapSvg() + '<div class="zoom"><button data-act="zoom" data-d="1" aria-label="Acercar">+</button><button data-act="zoom" data-d="-1" aria-label="Alejar">−</button></div><button class="gps" data-act="gps">' + ic('gps') + (S.gps ? 'GPS activo' : 'Activar GPS') + '</button><span class="attr">Mapa ilustrativo · © OpenStreetMap</span></div></div>';
+  }
   function homeClient() {
     var first = S.user.name.split(' ')[0];
     var top = RUBROS.slice(0, 8);
@@ -959,8 +967,7 @@ h2 { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
       '<div style="padding-inline:20px"><div class="trust"><div class="badge3">' + ic('badge') + 'Verificados</div><div class="badge3">' + ic('shieldOk') + 'Pago seguro</div><div class="badge3">' + ic('zap') + 'Respuesta rápida</div></div>' +
       '<div class="sec-head"><h2>Rubros</h2><a data-act="tab" data-tab="servicios">Ver todos</a></div><div class="rubros">' +
       top.map(function (r) { return '<button class="card rubro" style="--c:' + r.c + '" data-act="rubro" data-id="' + r.id + '"><div class="ri">' + ic(r.ic) + '</div><span>' + r.n + '</span></button>'; }).join('') + '</div>' +
-      '<div class="sec-head"><h2>' + ic('pin') + 'Técnicos cerca de ti</h2><span class="count">' + allTechs().length + ' disponibles</span></div>' +
-      '<div class="mapbox">' + mapSvg() + '<div class="zoom"><button data-act="zoom" data-d="1" aria-label="Acercar">+</button><button data-act="zoom" data-d="-1" aria-label="Alejar">−</button></div><button class="gps" data-act="gps">' + ic('gps') + (S.gps ? 'GPS activo' : 'Activar GPS') + '</button><span class="attr">Mapa ilustrativo · © OpenStreetMap</span></div>' +
+      mapPanel(false) +
       '<div class="sec-head"><h2>' + ic('sparkles') + 'Técnicos destacados</h2><a data-act="tab" data-tab="servicios">Ver más</a></div>' +
       S.techDB.slice(0, 2).map(techCard).join('') + FEATURED.map(function (i) { return techCard(tech(i)); }).join('') + converter() +
       '<div class="escrow"><div class="h"><i>' + ic('shieldOk') + '</i>Pago en custodia</div><p>Tu dinero se retiene hasta que el técnico completa el trabajo y tú liberas el pago con un código de cierre.</p><div class="flow"><span>Solicitas</span>' + ic('arrowR') + '<span>Técnico trabaja</span>' + ic('arrowR') + '<span>Liberas pago</span></div></div></div></div>' + fab();
@@ -1036,6 +1043,7 @@ h2 { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
     return '<div class="view nopad"><div class="hdr"><div class="hdr-top"><div>' + LOGO('sm white') + '<div class="tagline" style="color:rgba(255,255,255,.8)">Panel de técnico</div></div>' + ratePill('glass') + '</div><h1>Hola, ' + esc(first) + '</h1><p>' + (S.techOnline ? 'Estás visible para clientes cercanos.' : 'Estás desconectado. No recibirás solicitudes.') + '</p></div>' +
       '<div style="padding-inline:20px"><div class="card" style="padding:18px"><div class="row"><div><b style="font-size:18px">' + (S.techOnline ? 'Disponible ahora' : 'No disponible') + '</b><div class="muted" style="font-size:14.5px">Activa para recibir solicitudes en tu zona</div></div><button class="switch' + (S.techOnline ? ' on' : '') + '" data-act="online" role="switch" aria-checked="' + S.techOnline + '" aria-label="Disponible"></button></div></div>' +
       '<div class="stat3" style="margin-top:14px"><div class="card stat"><b>' + usd(S.balance - 62).replace('.00', '') + '</b><span>Hoy</span></div><div class="card stat"><b>' + (3 + S.techJobs.length) + '</b><span>Trabajos</span></div><div class="card stat"><b>4.9</b><span>Calificación</span></div></div>' +
+      mapPanel(true) +
       '<div class="sec-head"><h2>Solicitudes nuevas</h2><span class="count">' + (S.techOnline ? S.techReq.length : 0) + ' pendientes</span></div>' +
       (S.techOnline && S.techReq.length ? S.techReq.map(function (q) { return '<div class="card req"><div class="top"><div class="avatar" style="background:#2a7f9e">' + initials(q.cliente) + '</div><div class="tx"><b>' + q.cliente + '</b><span>' + q.rubro + ' · ' + q.z + '</span></div><span class="price"><b>' + usd(q.amt) + '</b></span></div><p class="desc">«' + q.d + '»</p><div class="tag ok" style="margin-bottom:14px">' + ic('shieldOk') + 'Pago ya en custodia</div><div class="two"><button class="btn ghost sm" style="width:100%" data-act="decline" data-id="' + q.id + '">Rechazar</button><button class="btn sm" style="width:100%" data-act="accept" data-id="' + q.id + '">Aceptar</button></div></div>'; }).join('') : '<div class="card" style="padding:28px 20px;text-align:center" ><div class="muted">' + (S.techOnline ? 'No tienes solicitudes pendientes.' : 'Activa tu disponibilidad para ver solicitudes.') + '</div></div>') + '</div></div>';
   }
@@ -1471,6 +1479,7 @@ h2 { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
     return '<div class="view nopad"><div class="hdr"><div class="hdr-top"><div>' + LOGO('sm white') + '<div class="tagline" style="color:rgba(255,255,255,.8)">Panel de técnico</div></div>' + ratePill('glass') + '</div><h1>Hola, ' + esc(first) + '</h1><p>' + (S.techOnline ? 'Estás visible para clientes cercanos.' : 'Estás desconectado. No recibirás solicitudes.') + '</p></div>' +
       '<div style="padding-inline:20px"><div class="card" style="padding:18px"><div class="row"><div><b style="font-size:18px">' + (S.techOnline ? 'Disponible ahora' : 'No disponible') + '</b><div class="muted" style="font-size:14.5px">Activa para recibir solicitudes en tu zona</div></div><button class="switch' + (S.techOnline ? ' on' : '') + '" data-act="online" role="switch" aria-checked="' + S.techOnline + '" aria-label="Disponible"></button></div></div>' +
       '<div class="stat3" style="margin-top:14px"><div class="card stat"><b>' + usd(total).replace('.00', '') + '</b><span>Cobrado</span></div><div class="card stat"><b>' + n + '</b><span>Trabajos</span></div><div class="card stat"><b>' + avg + '</b><span>Calificación</span></div></div>' +
+      mapPanel(true) +
       '<div class="sec-head"><h2>Solicitudes nuevas</h2><span class="count">' + pend.length + ' pendientes</span></div>' +
       (pend.length ? pend.map(function (q) { return '<div class="card req"><div class="top"><div class="avatar" style="background:#2a7f9e">' + initials(q.cliente) + '</div><div class="tx"><b>' + esc(q.cliente) + '</b><span>' + esc(q.rubro) + (q.z ? ' · ' + esc(q.z) : '') + '</span></div><span class="price"><b>' + usd(q.amt) + '</b></span></div><p class="desc">«' + esc(q.d) + '»</p><div class="tag ok" style="margin-bottom:14px">' + ic('shieldOk') + 'Pago ya en custodia</div><div class="two"><button class="btn ghost sm" style="width:100%" data-act="decline" data-id="' + q.id + '">Rechazar</button><button class="btn sm" style="width:100%" data-act="accept" data-id="' + q.id + '">Aceptar</button></div><button class="btn ghost sm" style="width:100%;margin-top:10px" data-act="conv" data-id="' + q.id + '" data-n="' + esc(q.cliente) + '">' + ic('send') + 'Escribir al cliente</button></div>'; }).join('') : '<div class="card" style="padding:28px 20px;text-align:center"><div class="muted">' + (S.techOnline ? 'No tienes solicitudes pendientes. Cuando un cliente te contrate, aparecerá aquí.' : 'Activa tu disponibilidad para ver solicitudes.') + '</div></div>') + '</div></div>';
   }
