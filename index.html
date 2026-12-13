@@ -66,11 +66,14 @@ button { cursor: pointer; border: 0; background: none; padding: 0; }
 :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
-.stage { height: 100%; display: flex; justify-content: center; align-items: center; }
+.stage { min-height: 100%; height: 100%; display: flex; justify-content: center; align-items: center; }
 html { overscroll-behavior: none; background: var(--stage); }
 .shell { position: relative; width: 100%; max-width: 440px; height: 100%; background: var(--bg); display: flex; flex-direction: column; overflow: hidden; }
 /* Pantalla completa en el teléfono: el contenido llega hasta los bordes y respeta el notch y la barra inferior. */
-@media (max-width: 519px) { .shell { height: 100dvh; } }
+@media (max-width: 519px) {
+  html, body, .stage { background: var(--card); }
+  .shell { height: 100dvh; min-height: 100%; }
+}
 /* Cada pantalla empieza con el degradado de la marca hasta el borde superior; el contenido pasa por debajo de la hora sin ninguna franja propia. */
 @media (min-width: 520px) {
   .stage { padding: 20px 0; }
@@ -324,7 +327,8 @@ h2 { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
 .req .top .avatar { width: 52px; height: 52px; font-size: 19px; border-radius: 14px; }
 .req .top .tx { flex: 1; min-width: 0; }
 .req .top b { display: block; font-size: 18px; letter-spacing: -.02em; }
-.req .top span { color: var(--muted); font-size: 15px; }
+.req .top span { color: var(--muted); font-size: 15px; display: block; overflow-wrap: anywhere; word-break: break-word; }
+.req .top > .tag { flex: 0 0 auto; max-width: 42%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .req .desc { margin: 14px 0; color: var(--muted); font-size: 15.5px; }
 .prog { display: flex; align-items: center; margin: 16px 0 6px; }
 .prog .p { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: none; width: 64px; text-align: center; font-size: 12.5px; font-weight: 600; color: var(--muted); }
@@ -334,8 +338,9 @@ h2 { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
 .prog .ln { flex: 1; height: 2px; background: var(--line); margin-bottom: 22px; }
 .prog .ln.done { background: var(--teal); }
 .amount { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 14px; border-top: 1px dashed var(--line); gap: 10px; flex-wrap: wrap; }
-.codebox { display: flex; gap: 10px; margin-top: 14px; }
-.codebox .input { flex: 1; height: 50px; }
+.codebox { display: flex; gap: 10px; margin-top: 14px; min-width: 0; }
+.codebox .input { flex: 1 1 auto; min-width: 0; height: 50px; }
+.codebox > .btn { flex: 0 0 auto; white-space: nowrap; }
 .codehint { margin-top: 10px; padding: 10px 14px; border-radius: 12px; background: var(--warn-soft); color: var(--warn); font-size: 14px; font-weight: 600; }
 .codehint b { letter-spacing: .2em; font-size: 16px; }
 .stars { display: flex; gap: 6px; margin-top: 14px; align-items: center; }
