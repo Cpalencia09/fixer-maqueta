@@ -132,6 +132,19 @@ h2 { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
 .landing-top .lockup svg.mark { filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .3)); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .35); border-radius: 12px; }
 .landing-top .tagline { color: rgba(255, 255, 255, .85); }
 .landing-top .pill { background: rgba(255, 255, 255, .92); color: #1d3b63; }
+.entry { min-height: 100%; display: flex; flex-direction: column; justify-content: center; padding: calc(42px + env(safe-area-inset-top, 0px)) 4px calc(28px + env(safe-area-inset-bottom, 0px)); }
+.entry .lockup { justify-content: center; }
+.entry .tagline { text-align: center; }
+.entry h1 { margin-top: 52px; text-align: center; font-size: 32px; }
+.entry .lead { max-width: 340px; margin: 12px auto 28px; text-align: center; }
+.entry-roles { display: grid; gap: 14px; }
+.entry-role { display: flex; align-items: center; gap: 16px; width: 100%; padding: 20px; text-align: left; }
+.entry-role .ic { width: 54px; height: 54px; flex: none; font-size: 25px; }
+.entry-role .tx { min-width: 0; flex: 1; }
+.entry-role b { display: block; font-size: 19px; margin-bottom: 3px; }
+.entry-role span { color: var(--muted); font-size: 15px; line-height: 1.35; }
+.entry-role > .i { font-size: 24px; color: var(--muted); }
+.entry .legal { margin-top: 26px; }
 .hero h1 { font-size: 40px; letter-spacing: -.04em; line-height: 1.08; margin-top: 26px; }
 .hero p.lead { font-size: 17px; color: var(--muted); margin-top: 18px; line-height: 1.55; }
 .badges3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 26px; }
@@ -162,6 +175,17 @@ h2 { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
 .auth { padding: 36px 24px 28px; text-align: center; }
 .auth h1 { font-size: 30px; margin-top: 30px; }
 .auth .sub { color: var(--muted); font-size: 17px; margin: 10px 0 28px; }
+.tutorial { min-height: 100%; display: flex; flex-direction: column; justify-content: center; padding: calc(34px + env(safe-area-inset-top, 0px)) 20px calc(28px + env(safe-area-inset-bottom, 0px)); }
+.tutorial .eyebrow { text-align: center; color: var(--teal); }
+.tutorial h1 { margin-top: 10px; text-align: center; }
+.tutorial > .sub { max-width: 330px; margin: 10px auto 26px; text-align: center; }
+.tutorial-list { display: grid; gap: 12px; }
+.tutorial-step { display: flex; align-items: flex-start; gap: 14px; padding: 16px; }
+.tutorial-step .ic { width: 44px; height: 44px; flex: none; font-size: 21px; }
+.tutorial-step b { display: block; margin-bottom: 3px; }
+.tutorial-step span { display: block; color: var(--muted); font-size: 14.5px; line-height: 1.4; }
+.tutorial .btn { margin-top: 26px; }
+.tutorial .skip { margin-top: 14px; text-align: center; }
 .social { height: 54px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; font-weight: 600; font-size: 17px; margin-bottom: 12px; }
 .social.apple { background: #000; color: #fff; border-color: #000; }
 .or { display: flex; align-items: center; gap: 14px; color: var(--muted); margin: 18px 0 22px; }
@@ -770,7 +794,7 @@ h2 { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
 
   /* ---------- Estado ---------- */
   var S = {
-    screen: 'loading', uid: null, role: null, isSoporte: false, supMine: null, supMsgsInit: false, staffConvs: [], soporteTeam: [], contactos: [], supF: 'abiertas', techDB: [], jobsDB: [], adminTechs: [], priv: {}, isAdmin: false, adminF: 'pendiente', tab: 'inicio', step: 1, authMode: 'login', authErr: '',
+    screen: 'loading', uid: null, role: null, justRegistered: false, isSoporte: false, supMine: null, supMsgsInit: false, staffConvs: [], soporteTeam: [], contactos: [], supF: 'abiertas', techDB: [], jobsDB: [], adminTechs: [], priv: {}, isAdmin: false, adminF: 'pendiente', tab: 'inicio', step: 1, authMode: 'login', authErr: '',
     user: { name: 'Carlos Palencia', email: 'elgramu702@gmail.com' },
     form: { name: 'Carlos Palencia', phone: '', cedula: '', city: '', zona: '', rubros: [], exp: '', bio: '', docs: { ced: false, selfie: false, cert: false }, imgs: {}, consent: false, tarifa: '', h24: false, radio: '10' },
     q: '', filterRubro: null, sheet: null, toast: '', mapZoom: 1, gps: false, convSwap: false, usdVal: '', bsVal: '',
@@ -811,24 +835,17 @@ h2 { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
 
   /* ---------- Pantallas ---------- */
   function landing() {
-    return '<div class="view"><div class="landing-top"><div>' + LOCKUP('lg') + '<div class="tagline">Tus técnicos cercanos</div></div>' + ratePill('') + '</div>' +
-      '<div class="hero"><span class="pill" style="margin-top:44px;border-radius:14px;letter-spacing:.1em;font-size:14px;text-transform:uppercase;color:var(--teal)">' + ic('zap') + 'Técnicos cercanos 24h</span>' +
-      '<h1>Tu hogar y negocio en buenas manos, <span class="teal">a un solo tap.</span></h1>' +
-      '<p class="lead">Técnicos verificados cerca de ti, con pago en custodia y código de cierre. Resuelve plomería, electricidad, herrería y más.</p></div>' +
-      '<div class="badges3"><div class="badge3">' + ic('badge') + 'Técnicos verificados</div><div class="badge3">' + ic('shieldOk') + 'Pago en custodia</div><div class="badge3">' + ic('star') + '4.8★ calificación</div></div>' +
-      '<div class="card how"><h3>Cómo funciona</h3>' +
-      '<div class="step"><div class="ic">' + ic('search') + '</div><div><b>Busca</b><span>Encuentra el rubro y técnico ideal cerca de ti.</span></div></div>' +
-      '<div class="step"><div class="ic">' + ic('shield') + '</div><div><b>Contrata</b><span>Pagas en custodia. El dinero queda protegido.</span></div></div>' +
-      '<div class="step"><div class="ic">' + ic('lock') + '</div><div><b>Libera</b><span>Cuando termine, liberas el pago con un código.</span></div></div></div>' +
-      '<div class="eyebrow roles-title">¿Cómo quieres entrar?</div>' +
-      '<button class="card role" data-act="pickRole" data-role="cliente"><div class="ic">' + ic('home') + '</div><div class="tx"><b>Necesito un técnico</b><span>Busca, compara y contrata verificados</span></div>' + ic('arrowR') + '</button>' +
-      '<button class="card role" data-act="pickRole" data-role="tecnico"><div class="ic t">' + ic('wrench') + '</div><div class="tx"><b>Soy técnico</b><span>Recibe solicitudes en tu zona</span></div>' + ic('arrowR') + '</button>' +
-      '<p class="legal">Al continuar aceptas los <a data-act="legal" data-k="terms">términos</a> y la <a data-act="legal" data-k="priv">política de privacidad</a> de FIXER.</p></div>';
+    return '<div class="view"><div class="entry">' + LOCKUP('lg') +
+      '<h1>Entra a Fixer</h1><p class="lead">Elige cómo quieres usar la aplicación.</p>' +
+      '<div class="entry-roles">' +
+      '<button class="card entry-role" data-act="pickRole" data-role="cliente"><div class="ic">' + ic('home') + '</div><div class="tx"><b>Iniciar sesión como cliente</b><span>Encuentra y contrata técnicos verificados.</span></div>' + ic('arrowR') + '</button>' +
+      '<button class="card entry-role" data-act="pickRole" data-role="tecnico"><div class="ic t">' + ic('wrench') + '</div><div class="tx"><b>Iniciar sesión como técnico</b><span>Recibe solicitudes y administra tus trabajos.</span></div>' + ic('arrowR') + '</button>' +
+      '</div><p class="legal">Al continuar aceptas los <a data-act="legal" data-k="terms">términos</a> y la <a data-act="legal" data-k="priv">política de privacidad</a> de FIXER.</p></div></div>';
   }
   function auth() {
     var reg = S.authMode === 'register';
     return '<div class="view nopad"><div class="authwrap"><div class="card auth">' + LOCKUP('lg') +
-      '<h1>' + (reg ? 'Crea tu cuenta' : 'Bienvenido de nuevo') + '</h1><p class="sub">' + (reg ? 'Regístrate para empezar' : 'Inicia sesión en tu cuenta') + '</p>' +
+      '<h1>' + (reg ? 'Crea tu cuenta' : 'Inicia sesión') + '</h1><p class="sub">' + (reg ? (S.role === 'tecnico' ? 'Crea tu perfil profesional en Fixer.' : 'Crea tu cuenta para encontrar ayuda.') : (S.role === 'tecnico' ? 'Entra como técnico.' : 'Entra como cliente.') ) + '</p>' +
       '<button class="social" data-act="social">' + GOOGLE + 'Continuar con Google</button>' +
       '<button class="social apple" data-act="social">' + APPLE + 'Continuar con Apple</button>' +
       '<div class="or">o</div>' +
@@ -842,6 +859,20 @@ h2 { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
       '<p class="swap">' + (reg ? '¿Ya tienes cuenta? <a data-act="authMode" data-m="login">Inicia sesión</a>' : '¿No tienes una cuenta? <a data-act="authMode" data-m="register">Crear una</a>') + '</p>' +
       '<p class="copyright">© Fixer</p>' +
       '<p style="text-align:center;margin-top:10px"><a class="muted" style="cursor:pointer;font-size:14px" data-act="home">← Volver al inicio</a></p></div></div>';
+  }
+
+  function tutorial() {
+    var tech = S.role === 'tecnico';
+    var steps = tech ? [
+      ['user', 'Completa tu perfil', 'Agrega tus datos, oficio, experiencia y documentos para generar confianza.'],
+      ['inbox', 'Recibe solicitudes', 'Activa tu disponibilidad y revisa los trabajos de tu zona.'],
+      ['shieldOk', 'Trabaja con pago seguro', 'El cliente paga en custodia y recibes el pago al cerrar el servicio.']
+    ] : [
+      ['search', 'Busca un servicio', 'Explora rubros y encuentra técnicos disponibles cerca de ti.'],
+      ['shield', 'Contrata con confianza', 'Compara perfiles verificados y describe lo que necesitas.'],
+      ['lock', 'Libera al terminar', 'El pago queda protegido hasta que confirmes el trabajo con tu código.']
+    ];
+    return '<div class="view nopad"><div class="tutorial"><div class="eyebrow">Bienvenido a Fixer</div><h1>' + (tech ? 'Así empiezas como técnico' : 'Así funciona Fixer') + '</h1><p class="sub">' + (tech ? 'Tres pasos para comenzar a recibir trabajos.' : 'Todo lo que necesitas para resolverlo de forma segura.') + '</p><div class="tutorial-list">' + steps.map(function (x) { return '<div class="card tutorial-step"><div class="ic">' + ic(x[0]) + '</div><div><b>' + x[1] + '</b><span>' + x[2] + '</span></div></div>'; }).join('') + '</div><button class="btn" data-act="tutorialContinue">' + (tech ? 'Completar mi perfil' : 'Empezar a buscar') + ic('chevR') + '</button><p class="skip"><a data-act="tutorialSkip">Saltar por ahora</a></p></div></div>';
   }
 
   var STEPS = ['Datos personales', 'Tu oficio', 'Experiencia', 'Documentos', 'Tarifas', 'Revisión'];
@@ -1083,6 +1114,7 @@ h2 { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
     if (S.screen === 'loading') h = splashHtml();
     else if (S.screen === 'landing') h = landing();
     else if (S.screen === 'auth') h = auth();
+    else if (S.screen === 'tutorial') h = tutorial();
     else if (S.screen === 'onboarding') h = onboarding();
     else if (S.screen === 'done') h = obDone();
     else if (S.role === 'cliente') {
@@ -1167,7 +1199,7 @@ h2 { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
     rate: function (d) { var q = S.requests.filter(function (x) { return x.id === d.id; })[0]; q.rate = +d.n; saveReq(q); render(); },
     logout: function () {
       if (HAS_FB) fbAuth.signOut();
-      go({ screen: 'landing', role: null, authMode: 'login', tab: 'inicio', sheet: null });
+      go({ screen: 'landing', role: null, justRegistered: false, authMode: 'login', tab: 'inicio', sheet: null });
     },
     delAcc: function () { go({ sheet: { t: 'del' } }); },
     delConfirm: function () {
@@ -1184,6 +1216,8 @@ h2 { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
       });
     },
     /* onboarding */
+    tutorialContinue: function () { S.justRegistered = false; go({ screen: S.role === 'tecnico' ? 'onboarding' : 'app', step: 1, tab: 'inicio' }); },
+    tutorialSkip: function () { S.justRegistered = false; go({ screen: S.role === 'tecnico' ? 'onboarding' : 'app', step: 1, tab: 'inicio' }); },
     obBack: function () { if (S.step > 1) go({ step: S.step - 1 }); else go({ screen: 'auth' }); },
     obNext: function () { if (!obValid()) return; if (S.step < 6) go({ step: S.step + 1 }); else saveTech().then(function () { go({ screen: 'done' }); }); },
     toggleRubro: function (d) { var a = S.form.rubros, i = a.indexOf(d.id); if (i > -1) a.splice(i, 1); else a.push(d.id); render(); },
@@ -1235,11 +1269,13 @@ h2 { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
     withdraw: function () { toast('Retiro solicitado. Llegará en 24 h (demo).'); }
   };
   function enter() {
+    if (S.justRegistered) return go({ screen: 'tutorial' });
     if (S.role === 'tecnico') go({ screen: 'onboarding', step: 1 });
     else go({ screen: 'app', tab: 'inicio' });
   }
   /* Firebase: sesión, solicitudes y perfil de técnico */
   function enterSession() {
+    if (S.justRegistered) { S.justRegistered = false; return go({ screen: 'tutorial' }); }
     if (S.role === 'tecnico') {
       return db.collection('tecnicos').doc(S.uid).get().then(function (d) {
         if (d.exists) S.techOnline = d.data().online !== false;
@@ -1457,13 +1493,14 @@ h2 { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
     function handleAuth(u) {
       unsubReq.forEach(function (f) { f(); }); unsubReq = [];
       if (!u) {
-        var out = S.screen === 'loading' ? 'landing' : (S.screen === 'app' || S.screen === 'onboarding' || S.screen === 'done') ? 'auth' : S.screen;
+        var out = S.screen === 'loading' ? 'landing' : (S.screen === 'app' || S.screen === 'onboarding' || S.screen === 'tutorial' || S.screen === 'done') ? 'auth' : S.screen;
         return go({ uid: null, requests: [], techDB: [], jobsDB: [], adminTechs: [], priv: {}, isAdmin: false, isSoporte: false, supMine: null, staffConvs: [], soporteTeam: [], contactos: [], sheet: null, screen: out });
       }
       S.uid = u.uid;
       var ref = db.collection('users').doc(u.uid);
       ref.get().then(function (d) {
         var data = d.exists ? d.data() : null;
+        if (!data) S.justRegistered = true;
         var name = (data && data.name) || pendingName || u.displayName || (u.email || '').split('@')[0];
         var role = S.role || (data && data.role) || 'cliente';
         if (!data) return ref.set({ name: name, email: (u.email || '').toLowerCase(), role: role, createdAt: Date.now(), acepto: { v: LEGAL_VERSION, ts: Date.now(), via: 'continuar' } }, { merge: true }).then(function () { return [name, role]; });
@@ -1501,11 +1538,12 @@ h2 { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
       if (n && n.value.trim()) { S.user.name = n.value.trim(); S.form.name = n.value.trim(); }
       var tc = document.getElementById('aTerms');
       if (tc && !tc.checked) return go({ authErr: 'Debes aceptar los términos y la política de privacidad para crear tu cuenta.' });
-      if (!HAS_FB) { S.user.email = m; S.authErr = ''; return enter(); }
+      if (!HAS_FB) { S.user.email = m; S.authErr = ''; S.justRegistered = S.authMode === 'register'; return enter(); }
       S.authErr = '';
       if (S.authMode === 'register') {
         if (!(n && n.value.trim())) return go({ authErr: 'Escribe tu nombre completo.' });
         pendingName = n.value.trim();
+        S.justRegistered = true;
         var nm = pendingName;
         fbAuth.createUserWithEmailAndPassword(m, p).then(function (c) {
           return db.collection('users').doc(c.user.uid).set({ name: nm, email: m.toLowerCase(), acepto: { v: LEGAL_VERSION, ts: Date.now(), via: 'registro' } }, { merge: true });
