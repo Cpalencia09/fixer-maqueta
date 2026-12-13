@@ -480,6 +480,23 @@ h2 { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
 <script src="firebase-config.js"></script>
 
 <script>
+  // Mantiene la PWA actualizada en instalaciones existentes sin reinstalarla.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(function (registration) {
+        registration.update();
+      }).catch(function () {});
+    });
+    var fixerReloadedForUpdate = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (fixerReloadedForUpdate) return;
+      fixerReloadedForUpdate = true;
+      window.location.reload();
+    });
+  }
+</script>
+
+<script>
 (function () {
   'use strict';
 
