@@ -1,4 +1,6 @@
-const CACHE_NAME = 'fixer-app-v1';
+// Cambiar la versión fuerza a las instalaciones existentes a descartar el
+// shell anterior y tomar la interfaz publicada más reciente.
+const CACHE_NAME = 'fixer-app-v2';
 const APP_SHELL = [
   './',
   './index.html',
@@ -33,7 +35,7 @@ self.addEventListener('fetch', (event) => {
 
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: 'no-store' })
         .then((response) => {
           const copy = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
